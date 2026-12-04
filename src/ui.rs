@@ -588,6 +588,28 @@ pub fn is_open(ui: &Ui) -> bool {
     ui.window.is_visible()
 }
 
+/// `spotlight toggle <tab>`: closed, it opens on the tab; open on another tab, it moves there
+/// with the same words typed; already on that tab, it closes.
+pub fn toggle(ui: &Shared, mode: Mode) {
+    if !is_open(ui) {
+        show(ui, mode);
+        return;
+    }
+    let (active, term) = {
+        let st = ui.state.borrow();
+        (st.active(), st.term())
+    };
+    if active == mode {
+        hide(ui);
+        return;
+    }
+    ui.state.borrow_mut().mode = mode;
+    set_query(ui, &term);
+    changed(ui);
+    ui.text.grab_focus();
+    ui.text.set_position(-1);
+}
+
 pub fn show(ui: &Shared, mode: Mode) {
     {
         let mut st = ui.state.borrow_mut();

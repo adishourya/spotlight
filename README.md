@@ -29,7 +29,8 @@ meanings. The card is 60% of the screen, centred on each open; drag it by its he
 ## Running it
 
 ```
-spotlight                 # toggle (the first run starts the resident process)
+spotlight                 # toggle apps (the first run starts the resident process)
+spotlight toggle clip     # open on a tab; on another tab, switch to it; on that tab, close
 spotlight open files      # open on a tab: apps | clip | files | calc | dict
 spotlight close
 spotlight daemon          # start hidden at login, so the first open is instant

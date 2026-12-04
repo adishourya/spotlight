@@ -3,7 +3,8 @@
 //! Quickshell launcher (hyprland-rune, Launcher.qml) to Rust and GTK4, standalone.
 //!
 //! One resident process; every later `spotlight` talks to it:
-//!     spotlight                  toggle (apps)
+//!     spotlight                  toggle apps
+//!     spotlight toggle <tab>     open on a tab, switch to it, or close it if it is showing
 //!     spotlight open <tab>       open on apps | clip | files | calc | dict
 //!     spotlight close
 //!     spotlight daemon           start hidden (at login), so the first open is instant
@@ -51,13 +52,8 @@ fn main() -> glib::ExitCode {
         let args: Vec<String> = line.arguments().iter().skip(1).map(|a| a.to_string_lossy().to_string()).collect();
         let ui = ui.get().expect("built in startup");
         match args.first().map(String::as_str) {
-            None | Some("toggle") => {
-                if ui::is_open(ui) {
-                    ui::hide(ui);
-                } else {
-                    ui::show(ui, ui::Mode::Apps);
-                }
-            }
+            None => ui::toggle(ui, ui::Mode::Apps),
+            Some("toggle") => ui::toggle(ui, args.get(1).and_then(|m| ui::Mode::parse(m)).unwrap_or(ui::Mode::Apps)),
             Some("open") => ui::show(ui, args.get(1).and_then(|m| ui::Mode::parse(m)).unwrap_or(ui::Mode::Apps)),
             Some("close") => ui::hide(ui),
             Some("daemon") => {}
