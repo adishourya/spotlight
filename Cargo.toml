@@ -1,14 +1,15 @@
 [package]
 name = "spotlight"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
-description = "A spotlight-style launcher for Wayland: apps, files and a calculator"
+description = "A launcher for Wayland: apps, clipboard history, files, maths and words"
 
 [dependencies]
 gio-unix = "0.22"
 gtk = { version = "0.11.5", package = "gtk4", features = ["v4_18"] }
 gtk4-layer-shell = "0.9.0"
 ignore = "0.4.35"
+libc = "0.2.191"
 nucleo-matcher = "0.3.1"
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = "1.0.154"
